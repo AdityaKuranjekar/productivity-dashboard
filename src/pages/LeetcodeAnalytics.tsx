@@ -13,11 +13,11 @@ import {
 } from 'recharts';
 
 export function LeetcodeAnalytics() {
-  const { entries } = useData();
+  const { entries, isLoading } = useData();
 
   const sortedEntries = useMemo(() => [...entries].sort((a, b) => a.date.localeCompare(b.date)), [entries]);
 
-  if (entries.length === 0) {
+  if (!isLoading && entries.length === 0) {
     return (
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '60vh', color: 'var(--text-muted)' }}>
         No data available yet.
@@ -45,7 +45,15 @@ export function LeetcodeAnalytics() {
   }));
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
+    <div style={{ 
+      display: 'flex', 
+      flexDirection: 'column', 
+      gap: '32px',
+      opacity: isLoading ? 0.3 : 1,
+      filter: isLoading ? 'grayscale(80%) blur(2px)' : 'grayscale(0%) blur(0px)',
+      transition: 'opacity 1s ease-out, filter 1s ease-out',
+      pointerEvents: isLoading ? 'none' : 'auto'
+    }}>
       
       {/* Header */}
       <div>

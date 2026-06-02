@@ -118,13 +118,7 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <DataContext.Provider value={{ entries, settings, addOrUpdateEntry, updateSettings, getEntryForDate, isLoading }}>
-      {isLoading ? (
-        <div className="min-h-screen flex items-center justify-center bg-gray-50 text-gray-500">
-          Loading your data from the cloud...
-        </div>
-      ) : (
-        children
-      )}
+      {children}
     </DataContext.Provider>
   );
 }

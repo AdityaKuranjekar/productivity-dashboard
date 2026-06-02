@@ -69,7 +69,7 @@ function TargetLabel({ viewBox, target }: any) {
 
 /* ── Dashboard ──────────────────────────────────────────────────── */
 export function Dashboard() {
-  const { entries, settings } = useData();
+  const { entries, settings, isLoading } = useData();
   const [timeFilter, setTimeFilter] = useState<'Week' | 'Month' | 'Quarter' | 'Year'>('Month');
 
   const today = getTodayDateString();
@@ -80,7 +80,7 @@ export function Dashboard() {
   const sortedEntries = useMemo(() => [...entries].sort((a, b) => a.date.localeCompare(b.date)), [entries]);
 
   // ── Empty State ──
-  if (entries.length === 0) {
+  if (!isLoading && entries.length === 0) {
     return (
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '60vh', textAlign: 'center' }}>
         <div style={{ padding: '48px', backgroundColor: 'var(--bg-card)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--border-color)', maxWidth: '400px' }}>
@@ -154,7 +154,15 @@ export function Dashboard() {
   const todayPct = target > 0 ? Math.min(Math.round((todayTotal / target) * 100), 100) : 0;
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+    <div style={{ 
+      display: 'flex', 
+      flexDirection: 'column', 
+      gap: '24px',
+      opacity: isLoading ? 0.3 : 1,
+      filter: isLoading ? 'grayscale(80%) blur(2px)' : 'grayscale(0%) blur(0px)',
+      transition: 'opacity 1s ease-out, filter 1s ease-out',
+      pointerEvents: isLoading ? 'none' : 'auto'
+    }}>
 
       {/* ═══ HERO CARD ═══ */}
       <div className="card" style={{ padding: '24px 28px 20px' }}>
